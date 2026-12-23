@@ -1,22 +1,10 @@
 export interface WeatherInfo {
-    country: string;
     city: string;
-    pressure: number;
+    country: string;
     temp: number;
-    sunset: string;
-
-
-}
-
-export type WeatherInfoResponse = {
-    name: string,
-    main: {
-        temp: number,
-        pressure: number,
-    },
-    sys: {
-        sunset: number,
-        country: string,
-    },
-
+    pressure: number;
+    wind: number;
+    humidity: number;
+    sunset: string | null;
+    time: string;
 }

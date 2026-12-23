@@ -1,116 +1,121 @@
+.weather-panel {
+    width: min(100%, 940px);
+    min-height: 488px;
+    display: grid;
+    grid-template-columns: 47% minmax(0, 1fr);
+    background: white;
+    box-shadow: 0 18px 64px #14372f1a;
+    border-radius: 24px;
+    overflow: hidden;
+}
 
-.wrapper {
-    height: 100vh;
+.landscape, .details {
+    padding: clamp(26px, 4vw, 44px);
     display: flex;
-    justify-content: center;
-    align-items: center;
-
-    background: rgba(45, 176, 224, 1);
-    background: -moz-linear-gradient(45deg, rgba(45, 176, 224, 1) 0%, rgba(96, 40, 168, 1) 100%);
-    /*background: -webkit-gradient(linear, left bottom, right top, color-stop(0%, rgba(45, 176, 224, 1)), color-stop(100%, rgba(96, 40, 168, 1)));*/
-    background: -webkit-linear-gradient(45deg, rgba(45, 176, 224, 1) 0%, rgba(96, 40, 168, 1) 100%);
-    background: -o-linear-gradient(45deg, rgba(45, 176, 224, 1) 0%, rgba(96, 40, 168, 1) 100%);
-    background: -ms-linear-gradient(45deg, rgba(45, 176, 224, 1) 0%, rgba(96, 40, 168, 1) 100%);
-    background: linear-gradient(45deg, rgba(45, 176, 224, 1) 0%, rgba(96, 40, 168, 1) 100%);
-    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#2db0e0', endColorstr='#6028a8', GradientType=1);
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
 }
 
-.main {
-    height: 55vh;
-    background: #2a6bb1;
-    box-shadow: 0px 2px 80px -20px rgba(0, 0, 0, 0.5);
-    width: 60%;
-    margin: 0 auto;
-}
-
-.info {
-    height: 55vh;
-    background: url("./assets/polygon.jpg") center center no-repeat;
-    background-blend-mode: multiply;
-    background-color: #484747;
-    border: 2px solid #1f1f1f;
-    border-right: 2px solid #131e29;
-    background-size: cover;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #000;
-}
-
-.form {
-    height: 55vh;
-    padding-top: 100px;
-    padding-left: 50px;
-    border-top: 2px solid #113a65;
-    border-bottom: 2px solid #113a65;
-    border-right: 2px solid #113a65;
-}
-
-input[type="text"] {
-    background-color: transparent;
-    border: 0;
-    border-bottom: solid 2px #113a65;
-    width: 50%;
-    padding-bottom: 4px;
+.landscape {
+    background:
+        linear-gradient(180deg, #08271fe6, #08271f12 32%, #09221d75 55%, #031e19fc),
+        url('./assets/polygon.jpg') 30% center / cover;
     color: #fff;
-    font-weight: lighter;
-    margin-bottom: 30px;
-    margin-right: 20px;
-    font-size: 20px;
-    outline: none;
+    text-shadow: 0 1px 5px #061c18a8;
+    overflow-wrap: anywhere;
 }
 
-input::-webkit-input-placeholder {
-    color: #103a65;
+h1 {
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -.02em;
+    margin: 0;
 }
 
-input::-moz-placeholder {
-    color: #103a65;
+p, dl, dd { margin: 0; }
+h1 svg { color: #ffde89; }
+.intro, .place, .temperature, label, dd {
+    font-weight: 600;
+    letter-spacing: -.035em;
+    line-height: 1.14;
 }
+.intro { font-size: clamp(1.7rem, 3vw, 2.4rem); max-width: 16ch; }
+.place { font-size: 1.55rem; }
+.temperature { font-size: clamp(3.5rem, 7vw, 5rem); margin: 6px 0; }
+.temperature span { font-size: .6em; vertical-align: top; line-height: 1.45; }
 
+label { font-size: 1.65rem; margin-bottom: 20px; }
+.search-row { display: flex; gap: 10px; }
+input, button { min-height: 48px; border-radius: 10px; }
+input {
+    width: 100%;
+    min-width: 0;
+    padding: 0 12px;
+    color: inherit;
+    border: 1px solid #99afaa;
+    background: #fcfdfc;
+}
 button {
-    border: 2px solid #103a65;
-    border-bottom: 4px solid #103a65;
-    padding: 8px 20px;
-    margin: 0 2px;
-    border-radius: 2px;
-    cursor: pointer;
-    background-color: #235d9c;
-    color: #fff;
-    outline: none !important;
+    background: #0e594d;
+    color: white;
+    font-weight: 600;
+    padding: 0 20px;
+    border: none;
 }
-
-button:hover {
-    border-bottom: 2px solid #103a65;
-    position: relative;
-    top: 2px;
+button:hover { background: #083d35; }
+input[aria-invalid=true] { border-color: #a23519; }
+[role=alert] { color: #9b351d; font-size: .94rem; }
+#input-error { margin-top: 8px; }
+.notice button { margin-top: 16px; }
+.results { flex: 1; }
+.examples h2, dt { font-size: .94rem; color: #526964; font-weight: 500; }
+.examples button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    border-bottom: 1px solid #dfeae6;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    color: #0e594d;
 }
-
-button:active {
-    border-bottom: 2px solid transparent;
-    border-color: transparent;
-    position: relative;
-    top: 2px;
+.examples button:hover { color: #101f1c; background: #f3f8f6; }
+.examples span { font-size: 1.2rem; font-weight: 400; }
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+    padding-top: 12px;
 }
+.metrics div { border-top: 1px solid #dfeae6; padding-top: 16px; }
+dd { font-size: clamp(1.1rem, 2.3vw, 1.5rem); margin-top: 6px; }
+footer { font-size: .81rem; color: #536b65; }
+footer a { color: #14564d; text-underline-offset: 3px; }
 
-.info h1 {
-    font-size: 3em;
-    color: #fff;
+@media (max-width: 760px) {
+    .weather-panel { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+    .landscape, .details { padding: 24px; gap: 20px; }
+    .landscape {
+        min-height: 230px;
+        background-image:
+            linear-gradient(180deg, #08271fe8, #08271f40 29%, #09221d96 43%, #031e19fa),
+            url('./assets/polygon.jpg');
+    }
+    .place { font-size: 1.25rem; }
+    .temperature { font-size: 3rem; }
+    label { font-size: 1.35rem; margin-bottom: 14px; }
+    .metrics { padding-top: 0; gap: 16px 10px; }
+    .metrics div { padding-top: 10px; }
+    button { padding: 0 14px; }
 }
-
-.info p {
-    color: #e4e4e4;
-    font-weight: bold;
-}
-
-.infoWeath {
-    width: 60%;
-    font-size: 20px;
-    color: #fff;
-}
-
-.error {
-    color: #041f3c;
-    font-weight: bold;
+@media (max-width: 420px) {
+    .landscape, .details { padding: 20px; }
+    .search-row { gap: 8px; }
+    input { padding: 0 8px; }
+    .metrics dd { font-size: 1.05rem; }
+    footer { font-size: .75rem; }
 }

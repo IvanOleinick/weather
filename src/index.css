@@ -1,5 +1,19 @@
-@import url('https://fonts.googleapis.com/css?family=Open+Sans');
-
 body {
-    font-family: "Open Sans", serif;
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: #133b37;
+    background: #edf4f1;
+}
+
+#root {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: clamp(14px, 4vw, 64px);
+}
+
+button:focus-visible, input:focus-visible, a:focus-visible {
+    outline: 3px solid #0e7168;
+    outline-offset: 3px;
 }

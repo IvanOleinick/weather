@@ -1,23 +1,25 @@
-import type {FormEvent} from "react";
-import {useAppDispatch} from "../app/hooks.ts";
-import {setCity} from "../features/city/citySlice.ts";
+interface SearchProps {
+    value: string;
+    invalid: boolean;
+    onSearch: (city: string) => void;
+    onChange: (value: string) => void;
+}
 
-const Form = () => {
-    const dispatch = useAppDispatch();
-
-    const getCity = (e:FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        const city = e.currentTarget.city.value.trim();
-        if (!city) return;
-        dispatch(setCity(city.toLowerCase()));
-    };
-
+export default function Form({value, invalid, onSearch, onChange}: SearchProps) {
     return (
-        <form onSubmit={getCity}>
-            <input name="city" type="text" placeholder="City name" />
-            <button type="submit">Get Weather</button>
+        <form role="search" onSubmit={event => {
+            event.preventDefault();
+            onSearch(value);
+        }}>
+            <label htmlFor="city">Search by city</label>
+            <div className="search-row">
+                <input name="city" id="city" type="search" placeholder="City name"
+                    value={value} maxLength={100} dir="auto"
+                    onChange={event => onChange(event.target.value)}
+                    aria-invalid={invalid} aria-describedby={invalid ? 'input-error' : undefined}/>
+                <button type="submit">Search</button>
+            </div>
+            {invalid && <p id="input-error" role="alert">Enter at least two characters.</p>}
         </form>
     );
-};
-
-export default Form;
+}
